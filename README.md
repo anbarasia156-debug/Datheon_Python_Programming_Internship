@@ -1,15 +1,19 @@
-def create_readme(filename="README.md"):
-    readme_content = """# Datheon Python Programming Internship
+# Rule-Based Interactive Terminal Assistant / Chatbot
 
-## Task 1: Hangman Word Guessing Game (Console)
-An interactive terminal-based Hangman word guessing game built with Python.
+A responsive terminal-based conversational assistant built in Python using regular expressions (`re`), JSON intent configuration, input normalization, conversational state tracking, fallback handling, and clean exit commands.
 
-### Features
-- Selects a random word from `google-10000-english-no-swears.txt` using `random.choice()`
-- Displays masked word progress (`_ A _ H E O N`) using a `set` for guessed letters
-- Supports up to 6 wrong attempts with dynamic ASCII gallows art
-- Prevents duplicate guess penalties and validates single-letter inputs
+## Features
 
-### How to Run
-```bash
-python hangman.py
+- **Multi-Intent Recognition:** Matches user queries against keyword and regular expression patterns for greetings, business hours, product FAQs, and custom intents.
+- **JSON Dataset Support:** Loads intent rules and responses dynamically from `faq.json`, with built-in fallback rules if the file is missing or malformed.
+- **Input Normalization:** Cleans extra whitespace, normalizes text casing, and handles empty or unexpected inputs safely.
+- **Conversational State Management:** Tracks conversation stages (`GREETING` → `INTENT_IDENTIFICATION` → `RESOLUTION` / `EXIT`) during the terminal session.
+- **Graceful Fallback & Clean Exit:** Provides helpful fallback responses for unrecognized inputs and exits cleanly on `bye`, `exit`, or `quit` (or `Ctrl+C`).
+
+## Project Structure
+
+```text
+rule-based-chatbot/
+├── chatbot.py
+├── faq.json
+└── README.md
